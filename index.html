@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A simple student grade calculating sheet that show the each scores, average and remarks.">
+    <link rel="stylesheet" href="Bootstrap/css/bootstrap.css">
+    <title>My Grade sheet</title>
+
+<style>
+    body{
+        background-color:#f8f9fa;
+        padding-top: 5px;
+        padding-bottom: 5px;
+    }
+    div{
+        border: 2px solid red;
+    }
+</style>
+
+</head>
+  
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow-lg" >
+                    <div class="card-header bg-primary text-white d-flex justify-content-center">
+                        <h5>Student Grade Sheet</h5>
+
+                    </div>
+                    <div class="card-body p-4">
+                        <table class="table table-bordered align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th style="width:30%">SUBJECT</th>
+                                    <th style="width:30%">SCORE</th>
+                                    <th style="width:30%">GRADE</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-bold">English</td>
+                                    <td>
+                                        <input type="number" id="firstScore" placeholder="Enter your score" class="form-control" oninput="displayGrade1();">
+                                    </td>
+                                    <td>
+                                        <input type="text" id="firstGrade" class="form-control text-centet fw-bold">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Mathematics</td>
+                                    <td>
+                                        <input type="number" id="secondScore" placeholder="Enter your score" class="form-control" oninput="displayGrade2();">
+                                    </td>
+                                    <td>
+                                        <input type="text" id="secondGrade" class="form-control text-centet fw-bold">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Chemistry</td>
+                                    <td>
+                                        <input type="number" id="thirdScore" placeholder="Enter your score" class="form-control" oninput="displayGrade3();">
+                                    </td>
+                                    <td>
+                                        <input type="text" id="thirdGrade" class="form-control text-centet fw-bold">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Biology</td>
+                                    <td>
+                                        <input type="number" id="fourthScore" placeholder="Enter your score" class="form-control" oninput="displayGrade4();">
+                                    </td>
+                                    <td>
+                                        <input type="text" id="fourthGrade" class="form-control text-centet fw-bold">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">French</td>
+                                    <td>
+                                        <input type="number" id="fifthScore" placeholder="Enter your score" class="form-control" oninput="displayGrade5();">
+                                    </td>
+                                    <td>
+                                        <input type="text" id="fifthGrade" class="form-control text-centet fw-bold">
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <!---Alert in cases where the scores are not complete or missing-->
+                        <div class="alert alert-danger py-2 " id="errorMessage" style="display:none;">  &#9888; You have to enter all 5 scores to get your result</div>
+                        <button class="btn btn-primary w-100" onclick="getResult();">
+                            Get Result
+                        </button>
+                        <!--Result section which I want to be hidden initially until the button is triggered-->
+                        <div class="mt-5" id="showResult" style="display:none;">
+
+                            <hr> <!--will design you later-->
+
+                            <table class="table table-borderless mb-0">
+                                <tr>
+                                    <td class="text-muted" style="width:30%;">TOTAL</td>
+                                    <td class="fw-bold fs-5" id="showTotal"></td>
+                                </tr>
+                                <tr>
+                                    <td class="text-muted">AVERAGE</td>
+                                    <td class="fw-bold fs-5" id="showAverage"></td>
+                                </tr>
+                                <tr>
+                                    <td class="text-muted" style="width:30%;">REMARKS</td>
+                                    <td>
+                                    <span id="showRemarks" class="fst-italic"></span>
+                                    <span id="showEmoji" style="font-size:28px;margin-left: 8px;"></span>
+                                    </td>
+                                </tr>
+
+                            </table>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+
+    </div>
+    <script src="Bootstrap/js/bootstrap.bundle.min.js"></script>
+
+
+    <script>
+        //a function to get grades from a score inputed by a user. it takes in an attribute 'score' and it will return grade that can act like a variable//
+        function calcGrade(score){
+            if(score>=70 && score<=100){
+                return 'A';
+            }
+            else if(score>=60 && score<=69){
+                return'B';
+            }
+             else if(score>=50 && score<=59){
+                return'C';
+            }
+             else if(score>=40 && score<=49){
+                return'D';
+            }
+             else if(score>=30 && score<=39){
+                return'E';
+            }
+             else if(score>=0 && score<=29){
+                return'F';
+            }
+            else {
+                return 'not valid';
+            }
+        }
+        //function that shows when a user finish typing it whill have attributes of id i gave the input and grade input box//
+           //English/////
+         function displayGrade1(){
+             var score=Number(document.getElementById('firstScore').value);
+             var grade=calcGrade(score);
+             document.getElementById('firstGrade').value=grade;
+
+         }
+         //Maths///
+         function displayGrade2(){
+             var score=Number(document.getElementById('secondScore').value);
+             var grade=calcGrade(score);
+             document.getElementById('secondGrade').value=grade;
+         }
+         //Chemistry///////
+         function displayGrade3(){
+             var score=Number(document.getElementById('thirdScore').value);
+             var grade=calcGrade(score);
+             document.getElementById('thirdGrade').value=grade;
+         }
+         ////Boilogy////////////
+         function displayGrade4(){
+             var score=Number(document.getElementById('fourthScore').value);
+             var grade=calcGrade(score);
+             document.getElementById('fourthGrade').value=grade;
+         }
+         /////French//////
+         function displayGrade5(){
+             var score=Number(document.getElementById('fifthScore').value);
+             var grade=calcGrade(score);
+             document.getElementById('fifthGrade').value=grade;
+         }
+
+         //////Get result button that triggers the total, avarage and remarks emoji///////////
+         
+         function getResult(){
+            var firstScore=Number(document.getElementById('firstScore').value);
+            var secondScore=Number(document.getElementById('secondScore').value);
+            var thirdScore=Number(document.getElementById('thirdScore').value);
+            var fourthScore=Number(document.getElementById('fourthScore').value);
+            var fifthScore=Number(document.getElementById('fifthScore').value);
+
+            if(document.getElementById('firstScore').value===''|| document.getElementById('secondScore').value===''||document.getElementById('thirdScore').value===''|| document.getElementById('fourthScore').value==='' || document.getElementById('fifthScore').value===''){
+                document.getElementById('errorMessage').style.display='block';
+                return;
+
+            } else{ document.getElementById('errorMessage').style.display='none';}
+
+            // calculate total and average/////////
+            var total=firstScore+secondScore+thirdScore+fourthScore+fifthScore;
+            var average= parseInt(total/5);
+
+
+            //remarks and emoji based of grades' average///
+            var remarks='';
+            var emoji='';
+             
+            if(average>=70 && average<=100){
+                remarks='Excellent! Your teacher is very pround of you.';
+                emoji= '&#127881;';
+
+            }
+            else if(average>=60 && average<=69){
+                remarks='Good job! keep it up.';
+                emoji= '&#128522;';
+            }else if (average >= 50 && average <= 59) {
+            remarks = 'Not bad, but you can do better!';
+            emoji = '&#128516;';
+            }
+            else if (average >= 40 && average <= 49) {
+                remarks = 'You need to work a lot harder.';
+                emoji = '&#128528;';
+            }
+            else {
+                remarks = 'You disappointed your teacher!';
+                emoji = '&#128557;';
+            }
+             // Display everything in the body with their id"
+            document.getElementById('showTotal').textContent = total;
+            document.getElementById('showAverage').textContent = average;
+            document.getElementById('showRemarks').textContent = remarks;
+            document.getElementById('showEmoji').innerHTML = emoji;
+
+            // Show the results section///////////
+            document.getElementById('showResult').style.display='block';
+    
+
+
+
+
+         }
+
+    </script>
+</body>
+</html>
